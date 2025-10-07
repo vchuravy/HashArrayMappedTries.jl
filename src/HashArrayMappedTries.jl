@@ -89,7 +89,7 @@ struct HashState{K}
     depth::Int
     shift::Int
 end
-HashState(key)= HashState(key, hash(key), 0, 0)
+HashState(key)= HashState(key, hash(key, zero(UInt)), 0, 0)
 # Reconstruct
 HashState(key, depth, shift) = HashState(key, hash(key, UInt(depth ÷ BITS_PER_LEVEL)), depth, shift)
 
